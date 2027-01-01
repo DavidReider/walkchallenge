@@ -60,3 +60,7 @@ form h3{margin:0}
 .walker[aria-pressed=true] small{background:var(--yellow)}
 @keyframes walk{from{transform:rotate(-9deg)}to{transform:translateY(-5px) rotate(9deg)}}
 .face{width:1.3em;height:1.3em;object-fit:contain;vertical-align:middle}
+.goal{z-index:0}
+.walker{z-index:1}
+#scene{background:linear-gradient(var(--card) 0 31px,transparent 31px),radial-gradient(#ffffff1f 1px,transparent 1.5px) 0 0/7px 7px,repeating-linear-gradient(#fff 0 3px,#2b2b2e 3px 54px,#fff 54px 57px,#2b2b2e 57px 60px) 0 31px}
+.goal{background-image:repeating-linear-gradient(var(--yellow) 0 8px,transparent 8px 14px)}

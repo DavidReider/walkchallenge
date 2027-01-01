@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const COLORS = ["#f2c94c","#5fc4a0","#a88ff0","#ee86a8","#f0a061","#6ea8e8"];
 const now = new Date(), pad = n => String(n).padStart(2, "0");
-const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+let today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const sum = a => a.reduce((x, y) => x + y, 0), fmt = n => n.toLocaleString();
 let people = [], chart, code = "", who = null, month = now.getMonth() + 1, year = Math.max(2026, now.getFullYear()), view = "day", day = today;
 const GOAL = 10000;
@@ -118,11 +118,12 @@ function scene(rows) {
   const flag = document.createElement("div");
   flag.className = "goal"; flag.textContent = "🏁 10k";
   flag.style.left = `calc(42px + ${at(GOAL)})`;
+  $("scene").style.height = `${34 + rows.length * 60}px`;
   $("scene").replaceChildren(flag, ...rows.map((r, i) => {
     const b = chip("", r === me, () => { focus = r.name; render(); toast(`Go ${r.name}! 🎉`); });
     b.className = "walker";
     b.style.left = at(r.total);
-    b.style.top = `${34 + (i % 5) * 58}px`;
+    b.style.top = `${34 + people.findIndex(p => p.name === r.name) * 60}px`;
     const icon = document.createElement("i"), tag = document.createElement("small");
     icon.append(face(r));
     icon.style.animationDelay = `${-i * .17}s`;
@@ -269,3 +270,17 @@ $("form").onsubmit = async e => {
   $("save").disabled = false;
 };
 load();
+
+// Pick up other people's saves, and a new day, when someone comes back to the page
+let lastLoad = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  const d = new Date(), current = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  if (current !== today) {
+    if ($("date").value === today) $("date").value = current;
+    const wasToday = day === today;
+    today = current;
+    if (wasToday) showDate(current);
+  }
+  if (Date.now() - lastLoad > 30000) { lastLoad = Date.now(); load(); }
+});
