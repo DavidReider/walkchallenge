@@ -26,3 +26,8 @@ Compare the first few results with the Health app, which merges phone and watch 
 ## Good to know
 - Anyone with the family code can edit anyone's steps (honor system).
 - Each production deploy uses credits on the free plan, so batch your code changes.
+
+## Test on your computer
+Install Node.js 18 or newer, then in this folder run `node dev.mjs` and open http://localhost:8888/#test (family code: test).
+No npm install or Netlify needed. Sample runners are saved in dev-data.json, which Git ignores. `node dev.mjs --reset` starts over. Ctrl+C stops it; restart after editing netlify/lib/handle.mjs.
+Fonts, charts and confetti still need an internet connection.

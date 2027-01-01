@@ -37,3 +37,11 @@ nav [aria-current]{background:var(--yellow)}
 #toast:empty{display:none}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#filters{text-align:center;margin-top:18px}
+#showing{font-weight:700;font-size:1.2rem;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
+[aria-pressed=true]{background:var(--yellow)}
+h3{margin:18px 0 10px}
+form h3{margin:0}
+.wide{width:100%;margin-bottom:14px;background:var(--pink)}
+#recent{display:flex;flex-wrap:wrap;gap:8px;font-weight:700}

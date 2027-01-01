@@ -1,0 +1,5 @@
+dev-data.json
+node_modules/
+.netlify/
+.env
+.DS_Store
