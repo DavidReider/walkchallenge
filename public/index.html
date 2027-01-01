@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Move All Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Move all year</h1>
+  <p id="total">Lacing up…</p>
+  <div class="filters">
+    <select id="year" aria-label="Year"></select>
+    <select id="month" aria-label="Month"></select>
+  </div>
+</header>
+<main>
+  <section id="race">
+    <h2>The race</h2>
+    <ol id="board"></ol>
+  </section>
+  <section id="stats" hidden>
+    <h2 id="chartTitle">Trends</h2>
+    <div class="chart"><canvas id="chart"></canvas></div>
+  </section>
+  <section id="log" hidden>
+    <h2>Log steps</h2>
+    <form id="form">
+      <label>Your name <input id="name" list="names" required maxlength="24" autocomplete="off"></label>
+      <datalist id="names"></datalist>
+      <label>Your runner <select id="emoji"><option value="">Keep current</option><option>👟</option><option>🏃‍♀️</option><option>🏃</option><option>🚶</option><option>🐕</option><option>🐢</option><option>🦄</option><option>🔥</option></select></label>
+      <label>Date <input id="date" type="date"></label>
+      <label>Steps <input id="steps" inputmode="numeric" placeholder="8,500"></label>
+      <details><summary>Add many days at once</summary>
+        <label>One day per line, like 2027-01-03, 8421<textarea id="bulk" rows="6"></textarea></label>
+      </details>
+      <button>Save steps</button>
+      <p class="hint">Saving a day again replaces it. Enter 0 to remove it.</p>
+    </form>
+  </section>
+</main>
+<nav>
+  <button data-tab="race" aria-current="page">🏁 Race</button>
+  <button data-tab="log">➕ Log</button>
+  <button data-tab="stats">📈 Trends</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

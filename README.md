@@ -1,0 +1,25 @@
+# Move All Year: setup
+
+## One-time setup
+1. Unzip, create a GitHub repository, and upload the CONTENTS of the folder (netlify.toml at the top level).
+2. In Netlify: Add new project > Import from Git > pick the repo > Deploy. (Drag-and-drop won't work: the save function needs a build.)
+3. In project settings > Environment variables, add FAMILY_CODE (letters and numbers, e.g. walk2027). Then trigger a redeploy.
+4. Subdomain:
+   - Free: change the project name to get yourname.netlify.app
+   - Your own domain: add steps.yourdomain.com under Domain management, then create a CNAME record "steps" pointing to yourname.netlify.app
+
+Data is stored as one JSON record per person in Netlify Blobs, so redeploys don't erase it.
+
+## Optional: iPhone auto-logging (Shortcuts app)
+Menu names vary a little by iOS version.
+1. Find Health Samples: Type is Steps, Start Date is today. Also filter Source to your Watch (or iPhone) to avoid double counting.
+2. Calculate Statistics: Sum.
+3. Format Date: Current Date, custom format yyyy-MM-dd.
+4. Get Contents of URL: https://YOUR-SITE/api/steps, method POST, JSON body with code, name, date (formatted date), steps (the sum).
+5. Automation tab: run it daily at 11:50 PM, Run Immediately. A locked phone may block Health access, so check that it's working.
+
+Compare the first few results with the Health app, which merges phone and watch data.
+
+## Good to know
+- Anyone with the family code can edit anyone's steps (honor system).
+- Each production deploy uses credits on the free plan, so batch your code changes.
