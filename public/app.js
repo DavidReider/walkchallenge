@@ -1,11 +1,13 @@
 const $ = id => document.getElementById(id);
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const COLORS = ["#ff4f79","#ffc531","#17b890","#5b8cff","#a66cff","#ff8a3d"];
+const COLORS = ["#f2c94c","#5fc4a0","#a88ff0","#ee86a8","#f0a061","#6ea8e8"];
 const now = new Date(), pad = n => String(n).padStart(2, "0");
 const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const sum = a => a.reduce((x, y) => x + y, 0), fmt = n => n.toLocaleString();
 let people = [], chart, code = "";
 try { code = localStorage.code || ""; $("name").value = localStorage.name || ""; } catch {}
+const invite = location.hash.slice(1);
+if (invite) { code = invite; try { localStorage.code = invite; } catch {} }
 
 const toast = msg => { $("toast").textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").textContent = "", 4000); };
 
@@ -66,7 +68,7 @@ function draw(rows, y, m) {
     data: { labels, datasets: rows.map(r => {
       let run = 0;
       const data = labels.map((_, i) => m ? (run += r.days[`${y}-${m}-${pad(i+1)}`] || 0) : sum(entries(r, `${y}-${pad(i+1)}`).map(e => e[1])));
-      return { label: r.name, data, backgroundColor: r.color, borderColor: r.color, pointRadius: 0 };
+      return { label: r.name, data, backgroundColor: r.color, borderColor: m ? r.color : "#111", borderWidth: m ? 3 : 1.5, pointRadius: 0 };
     }) },
     options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
   });

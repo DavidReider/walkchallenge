@@ -10,6 +10,9 @@
 
 Data is stored as one JSON record per person in Netlify Blobs, so redeploys don't erase it.
 
+## Invite link
+Text everyone https://YOUR-SITE/#YOUR-FAMILY_CODE (for example https://yourname.netlify.app/#walk2027). Tapping it enters the code for them. Anyone who gets the link can view and edit, so keep it in the group. If you change FAMILY_CODE, redeploy and send a new link.
+
 ## Optional: iPhone auto-logging (Shortcuts app)
 Menu names vary a little by iOS version.
 1. Find Health Samples: Type is Steps, Start Date is today. Also filter Source to your Watch (or iPhone) to avoid double counting.
