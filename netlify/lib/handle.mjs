@@ -20,7 +20,7 @@ export async function handle(req, store, secret) {
   const existing = await store.get(key, { type: "json" });
   if (body.isNew && existing) return json({ error: "That name is taken. Tap it in the list instead." }, 409);
   const person = existing || { name, emoji: "👟", days: {} };
-  if (body.emoji) person.emoji = String(body.emoji).slice(0, 8);
+  if (body.emoji) person.emoji = String(body.emoji).slice(0, 24);
   let saved = 0;
   for (const [date, raw] of Object.entries(entries)) {
     const steps = Math.round(Number(String(raw).replace(/,/g, "")));

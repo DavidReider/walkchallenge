@@ -14,12 +14,15 @@
 </header>
 <main>
   <div id="filters">
+    <div id="views" class="chips"><button data-view="day">Day</button><button data-view="month">Month</button><button data-view="year">Year</button></div>
     <p id="showing" aria-live="polite"></p>
+    <div id="dayNav" class="chips"><button id="prev" aria-label="Previous day">‹</button><input id="day" type="date" aria-label="Day"><button id="next" aria-label="Next day">›</button></div>
     <div id="years" class="chips"></div>
     <select id="month" aria-label="Month"></select>
   </div>
   <section id="race">
-    <h2>The race</h2>
+    <h2 id="boardTitle">Daily 10k goal</h2>
+    <div id="daily"><div id="week"></div><p id="me"></p><div id="scene"></div><p class="hint">Tap a buddy to see their week.</p></div>
     <button id="jump" class="wide" hidden></button>
     <ol id="board"></ol>
   </section>
@@ -34,7 +37,8 @@
     <form id="form" hidden>
       <h3 id="formTitle"></h3>
       <div id="newFields"><label>First name (add a last initial if shared) <input id="name" maxlength="24" autocomplete="off"></label></div>
-      <label>Runner icon <select id="emoji"><option value="">Keep current</option><option>👟</option><option>🏃‍♀️</option><option>🏃</option><option>🚶</option><option>🐕</option><option>🐢</option><option>🦄</option><option>🔥</option></select></label>
+      <label>Your buddy <select id="emoji"><option value="">Keep current</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🦁</option><option>🐙</option><option>🦄</option><option>🐲</option><option>🐧</option><option>🦉</option><option>🐝</option><option>🦖</option><option>🐨</option></select></label>
+      <div id="tiles" class="chips"></div>
       <label>Date <input id="date" type="date"></label>
       <label>Steps <input id="steps" inputmode="numeric" placeholder="8,500"></label>
       <details><summary>Add many days at once</summary>
@@ -47,10 +51,11 @@
   </section>
 </main>
 <nav>
-  <button data-tab="race" aria-current="page">🏁 Race</button>
+  <button data-tab="race" aria-current="page">🎯 Challenge</button>
   <button data-tab="log">➕ Log</button>
   <button data-tab="stats">📈 Trends</button>
 </nav>
+<div id="party" aria-live="assertive"></div>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>

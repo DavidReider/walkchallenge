@@ -10,6 +10,9 @@
 
 Data is stored as one JSON record per person in Netlify Blobs, so redeploys don't erase it.
 
+## Buddy icons
+Add an ADMIN_CODE environment variable (different from FAMILY_CODE), redeploy, then open https://YOUR-SITE/icons.html. Don’t share that code. Locally: http://localhost:8888/icons.html with code admin.
+
 ## Invite link
 Text everyone https://YOUR-SITE/#YOUR-FAMILY_CODE (for example https://yourname.netlify.app/#walk2027). Tapping it enters the code for them. Anyone who gets the link can view and edit, so keep it in the group. If you change FAMILY_CODE, redeploy and send a new link.
 

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Buddy icons</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Buddy icons</h1>
+  <form>
+    <label>Admin code <input id="admin" type="password"></label>
+    <label>Choose images (square, clear background works best) <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+    <p id="status" role="status"></p>
+  </form>
+  <p class="hint">Tap an icon below to delete it.</p>
+  <div id="list" class="chips"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+async function api(query = "", options = {}) {
+  const res = await fetch("/api/icons" + query, { ...options, headers: { "x-admin": $("admin").value } });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+async function show() {
+  const ids = await api();
+  $("list").replaceChildren(...ids.map(id => {
+    const b = document.createElement("button"), img = new Image(72, 72);
+    img.src = `/api/icons?id=${id}`; img.alt = "Delete this icon"; img.style.objectFit = "contain";
+    b.append(img);
+    b.onclick = async () => { if (confirm("Delete this icon?")) { await api(`?id=${id}`, { method: "DELETE" }); show(); } };
+    return b;
+  }));
+  $("status").textContent = `${ids.length} icons uploaded.`;
+}
+const report = e => $("status").textContent = e.message;
+$("admin").onchange = () => show().catch(report);
+$("files").onchange = async () => {
+  try {
+    for (const file of $("files").files) {
+      $("status").textContent = `Uploading ${file.name}…`;
+      const bitmap = await createImageBitmap(file), canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 96;
+      const scale = 96 / Math.max(bitmap.width, bitmap.height), w = bitmap.width * scale, h = bitmap.height * scale;
+      canvas.getContext("2d").drawImage(bitmap, (96 - w) / 2, (96 - h) / 2, w, h);
+      await api("", { method: "POST", body: JSON.stringify({ data: canvas.toDataURL("image/webp", .85) }) });
+    }
+    await show();
+  } catch (e) { report(e); }
+  $("files").value = "";
+};
+</script>
+</body>
+</html>
